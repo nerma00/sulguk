@@ -254,3 +254,19 @@ sulguk send @channel post.html comment.html --rich
 sulguk send @channel post.html --rich blocks --base-url https://example.com/
 sulguk edit 'https://t.me/channel/1?comment=42' comment.html --rich html
 ```
+
+### Splitting long messages
+
+Pass `--split` to `send` to break files longer than Telegram's 4096 UTF-16
+code units limit into several messages. The flag is available only in the
+regular text-with-entities mode and cannot be combined with `--rich`.
+
+Parts of the main post are sent as consecutive messages to the channel.
+Parts of a comment are sent as replies: the first part replies to the post,
+and each following part replies to the previous part. `edit` does not support
+`--split` and fails if the message exceeds the limit.
+
+```shell
+sulguk send @channel long_post.html --split
+sulguk send @channel post.html long_comment.html --split
+```
